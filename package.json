@@ -5,11 +5,13 @@
   },
   "version": "0.0.0-development",
   "description": "Adapter to run a Probot application function in Azure Functions",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "jest --coverage",
-    "lint": "prettier --check '*.{js,md,json}' 'test/**/*.{js,json}' '.github/**/*.yml'",
-    "lint:fix": "prettier --write '*.{js,md,json}' 'test/**/*.{js,json}' '.github/**/*.yml'"
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage",
+    "test:types": "tsc --noEmit --skipLibCheck --strict --module NodeNext --moduleResolution NodeNext test/types.ts",
+    "lint": "prettier --check '*.{js,md,json}' 'test/**/*.{js,json,ts}' '.github/**/*.yml'",
+    "lint:fix": "prettier --write '*.{js,md,json}' 'test/**/*.{js,json,ts}' '.github/**/*.yml'"
   },
   "keywords": [
     "probot",
@@ -20,6 +22,9 @@
   "license": "ISC",
   "repository": "github:probot/adapter-azure-functions",
   "types": "index.d.ts",
+  "engines": {
+    "node": "^20.18.1 || >=22"
+  },
   "devDependencies": {
     "@azure/functions": "^4.0.0",
     "@types/jest": "^29.0.0",
@@ -29,7 +34,7 @@
     "typescript": "^5.2.2"
   },
   "dependencies": {
-    "probot": "^13.0.2"
+    "probot": "^14.3.7"
   },
   "release": {
     "branches": [

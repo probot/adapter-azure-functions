@@ -1,33 +1,15 @@
-const ProbotExports = require("probot");
-const azureFunction = require("./azure-function");
-const azureFunctionV4 = require("./azure-function-v4");
+import azureFunction from "./azure-function.js";
 
-module.exports = {
-  ...ProbotExports,
-  createAzureFunction,
-  createAzureFunctionV4,
-};
+export * from "probot";
 
 /**
- *
  * @param {import('probot').ApplicationFunction} app
  * @param { { probot: import('probot').Probot } } options
+ * @returns {(request: {headers: {get(name: string): string | null}, text(): Promise<string>}, context: unknown) => Promise<{status: number, body: string}>}
  */
-function createAzureFunction(app, { probot }) {
+export function createAzureFunction(app, { probot }) {
   // load app once outside of the function to prevent double
   // event handlers in case of container reuse
   probot.load(app);
-
   return azureFunction.bind(null, probot);
-}
-
-/**
- * @param {import('probot').ApplicationFunction} app
- * @param { { probot: import('probot').Probot } } options
- */
-function createAzureFunctionV4(app, { probot }) {
-  // load app once outside of the function to prevent double
-  // event handlers in case of container reuse
-  probot.load(app);
-  return azureFunctionV4.bind(null, probot);
 }

@@ -6,11 +6,17 @@
 
 ## Usage
 
-Create your Probot Application as always
+This package is ESM-only and supports Azure Functions v4. Set `"type": "module"`
+in your application's `package.json` or use `.mjs` files for your functions.
+
+When upgrading, replace `createAzureFunctionV4` with `createAzureFunction`.
+The former `createAzureFunction` v3 handler is no longer supported.
+
+Create your Probot application:
 
 ```js
-// app.js
-module.exports = (app) => {
+// src/app.js
+export default (app) => {
   app.on("issues.opened", async (context) => {
     const params = context.issue({ body: "Hello World!" });
     await context.octokit.issues.createComment(params);
@@ -18,63 +24,23 @@ module.exports = (app) => {
 };
 ```
 
-### Azure Functions v4
-
 In your Azure function file:
 
 ```js
 // src/functions/probot.js
-const { app } = require("@azure/functions");
-const {
-  createAzureFunctionV4,
+import { app } from "@azure/functions";
+import {
+  createAzureFunction,
   createProbot,
-} = require("@probot/adapter-azure-functions");
-const probotapp = require("../app");
+} from "@probot/adapter-azure-functions";
+import probotapp from "../app.js";
 
 app.http("probot", {
   methods: ["POST"],
   authLevel: "anonymous",
-  handler: createAzureFunctionV4(probotapp, {
+  handler: createAzureFunction(probotapp, {
     probot: createProbot(),
   }),
-});
-```
-
-### Azure Functions v3
-
-Create a folder with `function.json` and `index.js`, e.g.
-
-```js
-// ProbotFunction/function.json
-{
-  "bindings": [
-    {
-      "authLevel": "Anonymous",
-      "type": "httpTrigger",
-      "direction": "in",
-      "name": "req",
-      "methods": ["post"]
-    },
-    {
-      "type": "http",
-      "direction": "out",
-      "name": "res"
-    }
-  ]
-}
-```
-
-and
-
-```js
-// ProbotFunction/index.js
-const {
-  createAzureFunction,
-  createProbot,
-} = require("@probot/adapter-azure-functions");
-const app = require("../app");
-module.exports = createAzureFunction(app, {
-  probot: createProbot(),
 });
 ```
 
@@ -84,7 +50,7 @@ For an example Probot App continuously deployed to Azure Functions, see https://
 
 `@probot/adapter-azure-functions` exports everything that [`probot`](https://github.com/probot/probot/#readme) does plus `createAzureFunction`.
 
-`createAzureFunction` slightly differs from Probot's built-in `createNodeMiddleware`, as an Azure function does receives slightly different parameters.
+`createAzureFunction` slightly differs from Probot's built-in `createNodeMiddleware`, as an Azure function receives different parameters.
 
 ## License
 
