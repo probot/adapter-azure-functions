@@ -11,4 +11,7 @@ export function createAzureFunction(
     text(): Promise<string>;
   },
   context: unknown,
-) => Promise<{ status: number; body: string }>;
+) => Promise<
+  | { status: 200; jsonBody: { ok: true } }
+  | { status: 400; jsonBody: { error: string } }
+>;

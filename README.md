@@ -44,6 +44,15 @@ app.http("probot", {
 });
 ```
 
+The app starts loading when the handler is created. Each request waits for the
+same load to finish; load failures are logged and propagated to the invocation.
+Set `WEBHOOK_SECRET` to the secret configured for your GitHub App.
+
+Webhooks must include `X-GitHub-Delivery`, `X-GitHub-Event`, and
+`X-Hub-Signature-256`. Missing headers return HTTP 400 with a JSON error.
+Successful deliveries return HTTP 200 with `{"ok":true}`. Invalid signatures
+and application errors are propagated to Azure Functions.
+
 For an example Probot App continuously deployed to Azure Functions, see https://github.com/probot/example-azure-function/#how-it-works
 
 ## How it works
