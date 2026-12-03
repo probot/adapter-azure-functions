@@ -10,7 +10,7 @@
   "main": "index.js",
   "scripts": {
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage",
-    "test:types": "tsc --noEmit --skipLibCheck --strict --module NodeNext --moduleResolution NodeNext test/types.ts",
+    "test:types": "tsc --ignoreConfig --noEmit --skipLibCheck --strict --module NodeNext --moduleResolution NodeNext test/types.ts",
     "lint": "prettier --check '*.{js,md,json}' 'test/**/*.{js,json,ts}' '.github/**/*.yml'",
     "lint:fix": "prettier --write '*.{js,md,json}' 'test/**/*.{js,json,ts}' '.github/**/*.yml'"
   },
@@ -32,7 +32,7 @@
     "jest": "^30.0.0",
     "nock": "^15.0.0",
     "prettier": "^3.2.5",
-    "typescript": "^5.2.2"
+    "typescript": "^7.0.0"
   },
   "dependencies": {
     "probot": "^14.3.7"
